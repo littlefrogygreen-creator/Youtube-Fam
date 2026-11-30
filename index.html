@@ -8,14 +8,14 @@
 <meta property="og:description" content="撳你個名睇帳單，一撳就可以用 PayMe／Alipay 畀錢">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=4"></script>
-<script src="core.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="core.js?v=5"></script>
 <script>
 {
 const { FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
@@ -28,7 +28,7 @@ const payHTML = (p, all) => {
   return p.pays.slice(0, 3).map(x => payRow(x)).join('') + `<details><summary class="row s" style="cursor:pointer">再睇 ${p.pays.length - 3} 筆較早嘅付款</summary>${p.pays.slice(3).map(x => payRow(x)).join('')}</details>`;
 };
 const qrHTML = () => `<div class="qr">${PAY.payme ? `<figure><img src="${esc(PAY.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" href="${esc(PAY.payme.link)}" rel="noopener">開 PayMe</a></figure>` : ''}${PAY.alipay ? `<figure><img src="${esc(PAY.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" href="${esc(PAY.alipay.link)}" rel="noopener">開 Alipay</a></figure>` : ''}</div>`;
-const thanks = (title, sub) => `<div class="ok-card"><div class="bubble"><h1>${esc(title)}</h1><p>感謝你救濟貧困兒童 🙏</p></div><p style="margin:16px 0 0;font-weight:700">${esc(sub)}</p></div>`;
+const thanks = title => `<div class="ok-card"><div class="bubble"><h1>${esc(title)}</h1><p>感謝你救濟貧困兒童</p></div></div>`;
 
 function render() {
   if (!C) return;
@@ -57,8 +57,8 @@ function renderBill(p) {
   const owe = Math.max(0, p.bal);
   hero(`${p.name} 嘅帳單`, `YouTube Premium 家庭計劃・計至 ${fmtM(curM)}`, owe >= EPS ? 'coral' : 'blue');
   let top;
-  if (justPaid === p.id) top = thanks('付款成功！', p.pending > 0 ? `已記低你付咗 ${money(p.pays[0]?.amount || 0)}，等 Edmond 確認` : '多謝晒！');
-  else if (owe < EPS) top = thanks('已經找清！', C.next ? `下個月每人 ${money(C.next.share)}` : '下個月再見');
+  if (justPaid === p.id) top = thanks('付款成功');
+  else if (owe < EPS) top = thanks('已經找清');
   else top = `<div class="box amt">
     <div class="lab">你要畀 Edmond</div>
     <div class="big num">${money(owe)}</div>
