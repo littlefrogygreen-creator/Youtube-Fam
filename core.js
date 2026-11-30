@@ -71,7 +71,7 @@ window.Core = (() => {
   }
   const status = g => { const full = g.sub - g.c < EPS, none = g.c < EPS; return `<span class="chip ${full ? 'ok' : none ? 'no' : 'half'}">${full ? '已付' : none ? '未付' : '付咗 ' + money(g.c)}</span>`; };
   const FULL = 6; // 家庭計劃滿額人數
-  const calcHTML = p => p.groups.length ? p.groups.map(g => `<div class="row"><span class="t"><b>${esc(shortM(g.from, g.to))}</b><br><span class="s">${g.n} 人分 ${money(g.price)}・每人 ${money(g.share)}${g.k > 1 ? ' × ' + g.k + ' 個月' : ''}</span></span><span style="text-align:right"><span class="num">${money(g.sub)}</span><br>${status(g)}</span></div>`).join('') : `<div class="row"><span class="t s">未有要付嘅月份</span></div>`;
+  const calcHTML = p => p.groups.length ? p.groups.map(g => `<div class="row"><span class="t"><b>${esc(shortM(g.from, g.to))}</b>${g.n < FULL ? ' <span class="chip half">少咗人</span>' : ''}<br><span class="s">${g.n} 人分 ${money(g.price)}・每人 ${money(g.share)}${g.k > 1 ? ' × ' + g.k + ' 個月' : ''}</span>${g.n < FULL ? `<br><span class="s red">呢段時間得 ${g.n} 個人，每人每月比 6 人滿額時多 ${money(g.share - g.price / FULL)}</span>` : ''}</span><span style="text-align:right"><span class="num">${money(g.sub)}</span><br>${status(g)}</span></div>`).join('') : `<div class="row"><span class="t s">未有要付嘅月份</span></div>`;
   const payRow = (x, extra = '') => `<div class="row"><span class="t">${esc(x.date)}<span class="s">・${esc(x.method || '')}${x.note ? '・' + esc(x.note) : ''}</span>${x.status === '待確認' ? ' <span class="chip wait">待確認</span>' : ''}</span><span class="num">${money(+x.amount)}</span>${extra}</div>`;
   const hero = (t, s, cls) => { $('#heroT').textContent = t; $('#heroS').textContent = s; $('#hero').className = 'sun ' + (cls || ''); };
 

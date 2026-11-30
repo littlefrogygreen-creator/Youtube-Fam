@@ -86,4 +86,3 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .qr img{aspect-ratio:3/4;object-fit:contain;background:#fff}
 .qr figcaption{margin-top:auto}
 .why p{margin:0 0 10px;line-height:1.7}.why p:last-child{margin:0}
-.amt .why{margin-top:14px;padding-top:12px;border-top:1.5px solid var(--hair);text-align:left;font-size:14px;color:var(--mute)}.amt .why p{margin:0 0 6px;line-height:1.6}.amt .why p:last-child{margin:0}

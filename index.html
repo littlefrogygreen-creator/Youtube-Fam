@@ -8,14 +8,14 @@
 <meta property="og:description" content="撳你個名睇帳單，一撳就可以用 PayMe／Alipay 畀錢">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=6"></script>
-<script src="core.js?v=6"></script>
+<script src="config.js?v=5"></script>
+<script src="core.js?v=5"></script>
 <script>
 {
 const { FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
@@ -65,10 +65,6 @@ function renderBill(p) {
     <div class="note">應付 ${money(p.due)}・已付 ${money(p.paid)}・欠 ${p.unpaid} 個月</div>
     <button class="btn y wide" type="button" id="copy" style="margin-top:14px">① 複製金額 ${fix2(owe)}</button>
     <div class="pays">${PAY.payme ? `<a class="btn c" href="${esc(PAY.payme.link)}" rel="noopener">② 開 PayMe</a>` : ''}${PAY.alipay ? `<a class="btn b" href="${esc(PAY.alipay.link)}" rel="noopener">② 開 Alipay</a>` : ''}</div>
-    <div class="why">
-      <p>2025年4月 YouTube 家庭計劃由 $138 加價至 $208，以前每人約 $20，而家 6 人分每人 <b class="num">${money(208 / FULL)}</b>。</p>
-      ${p.groups.filter(g => g.n < FULL).map(g => `<p>${esc(shortM(g.from, g.to))} 少咗人（${g.n} 人分），每人每月 <b class="num">${money(g.share)}</b>，比平時高。</p>`).join('')}
-    </div>
     ${API ? `<button class="btn wide" type="button" id="paidBtn" style="margin-top:12px">③ 付完喇！撳呢度話 Edmond 知</button>
     <form class="f" id="rep" hidden style="margin-top:14px;text-align:left">
       <label>付咗幾多 (HKD)<input name="amount" type="number" step="0.01" min="0.01" max="10000" required value="${fix2(owe)}"></label>
@@ -80,6 +76,11 @@ function renderBill(p) {
   <a class="back" href="#">‹ 返回全部</a>
   ${top}
   ${owe >= EPS && justPaid !== p.id ? `${qrHTML()}` : ''}
+  <h2>點解係呢個數？</h2>
+  <div class="box pad why">
+    <p><b>YouTube 加咗價：</b>香港 YouTube Premium 家庭計劃喺 2025年4月由每月 $138 加到 $208（加幅約五成）。以前每人畀大約 $20 係按舊價計；而家 6 人分 $208，每人每月 <b class="num">${money(208 / FULL)}</b>。</p>
+    ${p.groups.some(g => g.n < FULL) ? `<p><b>有啲月份少咗人：</b>${p.groups.filter(g => g.n < FULL).map(g => `${esc(shortM(g.from, g.to))} 得 ${g.n} 個人分，每人每月 <b class="num">${money(g.share)}</b>`).join('；')}，所以嗰幾個月比平時貴少少。</p>` : ''}
+  </div>
   <h2>點計</h2><div class="box">${calcHTML(p)}</div>
   <h2>付款紀錄</h2><div class="box">${payHTML(p, true)}</div>`;
   $('#copy')?.addEventListener('click', async () => { const t = fix2(owe); try { await navigator.clipboard.writeText(t); toast('已複製 ' + t); } catch { toast('複製唔到，請手動輸入 ' + t); } });
