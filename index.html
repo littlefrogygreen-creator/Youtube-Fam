@@ -8,14 +8,14 @@
 <meta property="og:description" content="撳你個名睇帳單，一撳就可以用 PayMe／Alipay 畀錢">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=5"></script>
-<script src="core.js?v=5"></script>
+<script src="config.js?v=7"></script>
+<script src="core.js?v=7"></script>
 <script>
 {
 const { FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
@@ -72,6 +72,7 @@ function renderBill(p) {
       <button class="btn y" type="submit">確認已付款</button>
     </form>` : ''}
   </div>`;
+  if (justPaid === p.id) { $('#app').innerHTML = `<a class="back" href="#">‹ 返回全部</a>${top}`; return; }
   $('#app').innerHTML = `
   <a class="back" href="#">‹ 返回全部</a>
   ${top}
