@@ -80,3 +80,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .tile .num{font-size:22px}
 @media(max-width:380px){.tiles{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
+
+.qr{grid-template-columns:1fr 1fr}
+.qr figure{display:flex;flex-direction:column;gap:8px}
+.qr img{aspect-ratio:3/4;object-fit:contain;background:#fff}
+.qr figcaption{margin-top:auto}

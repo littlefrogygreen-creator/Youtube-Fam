@@ -27,7 +27,7 @@ const payHTML = (p, all) => {
   if (all || p.pays.length <= 3) return p.pays.map(x => payRow(x)).join('');
   return p.pays.slice(0, 3).map(x => payRow(x)).join('') + `<details><summary class="row s" style="cursor:pointer">再睇 ${p.pays.length - 3} 筆較早嘅付款</summary>${p.pays.slice(3).map(x => payRow(x)).join('')}</details>`;
 };
-const qrHTML = () => `<div class="qr">${PAY.payme ? `<figure><img src="${esc(PAY.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" style="margin-top:8px" href="${esc(PAY.payme.link)}" rel="noopener">開 PayMe</a></figure>` : ''}${PAY.alipay ? `<figure><img src="${esc(PAY.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" style="margin-top:8px" href="${esc(PAY.alipay.link)}" rel="noopener">開 Alipay</a></figure>` : ''}</div>`;
+const qrHTML = () => `<div class="qr">${PAY.payme ? `<figure><img src="${esc(PAY.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" href="${esc(PAY.payme.link)}" rel="noopener">開 PayMe</a></figure>` : ''}${PAY.alipay ? `<figure><img src="${esc(PAY.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" href="${esc(PAY.alipay.link)}" rel="noopener">開 Alipay</a></figure>` : ''}</div>`;
 const thanks = (title, sub) => `<div class="ok-card"><div class="bubble"><h1>${esc(title)}</h1><p>感謝你救濟貧困兒童 🙏</p></div><p style="margin:16px 0 0;font-weight:700">${esc(sub)}</p></div>`;
 
 function render() {
@@ -75,7 +75,7 @@ function renderBill(p) {
   $('#app').innerHTML = `
   <a class="back" href="#">‹ 返回全部</a>
   ${top}
-  ${owe >= EPS && justPaid !== p.id ? `<div class="box pad"><ol class="steps"><li>撳「複製金額」</li><li>撳 PayMe 或 Alipay，會自動開 app 去 Edmond 嘅收款頁</li><li>貼上金額，付款${API ? '，再返嚟撳「付完喇」' : ''}</li></ol><p class="note" style="margin-bottom:0">用另一部機？直接掃下面 QR code。</p></div>${qrHTML()}` : ''}
+  ${owe >= EPS && justPaid !== p.id ? `${qrHTML()}` : ''}
   <h2>點計</h2><div class="box">${calcHTML(p)}</div>
   <h2>付款紀錄</h2><div class="box">${payHTML(p, true)}</div>`;
   $('#copy')?.addEventListener('click', async () => { const t = fix2(owe); try { await navigator.clipboard.writeText(t); toast('已複製 ' + t); } catch { toast('複製唔到，請手動輸入 ' + t); } });
