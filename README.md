@@ -1,10 +1,7 @@
 # YouTube Premium 夾數簿
 
-GitHub Pages 靜態網頁。
-
-- 記新付款：編輯 `data.json`，喺 `payments` 最底加一行，例如
-  `{ "who": "kkl", "date": "2026-12-05", "amount": 100, "method": "PayMe" }`
-- 成員 id：kkl、man（文少恩）、wjq、kathy、zihuen（紫圈）
-- 有人退出：喺佢嗰行加 `"left": "2026-12"`（計埋嗰個月）
-- 月費變：喺 `prices` 加 `{ "from": "2027-01", "amount": 228 }`
-- 金額會自動計到今個月。
+- `index.html`：朋友睇嘅前台（撳名 → 帳單 → PayMe／Alipay → 「付完喇」）
+- `admin.html`：Edmond 嘅後台（確認付款、記錄付款、改成員、改月費）
+- `apps-script/Code.gs`：貼入 Google Sheet 嘅 Apps Script，做資料庫 API
+- `config.js`：填 Apps Script 網址（API）同收款連結
+- `data.json`：未接駁 Google Sheet 之前用嘅後備資料

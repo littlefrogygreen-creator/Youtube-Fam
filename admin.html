@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>夾數簿後台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sun blue" id="hero"><div class="bubble"><h1 id="heroT">夾數簿後台</h1><p id="heroS">只有 Edmond 用</p></div></header>
+<main class="wrap" id="app"><div class="status">載入緊…</div></main>
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script>
+{
+const { $, esc, curM, today, money, EPS, API, toast, load, post, compute, fmtM } = Core;
+let D = null, C = null, KEY = '';
+try { KEY = localStorage.getItem('ytpKey') || ''; } catch {}
+const nameOf = id => D.members.find(m => m.id === id)?.name || id;
+const opts = () => D.members.filter(m => !m.payer).map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+
+function loginView(msg) {
+  $('#app').innerHTML = `<div class="box pad"><form class="f" id="login"><label>後台密碼（喺 Google Sheet「設定」分頁 adminKey）<input name="key" type="password" required autocomplete="current-password"></label><button class="btn y" type="submit">登入</button></form>${msg ? `<p class="red" style="margin-bottom:0">${esc(msg)}</p>` : ''}</div>`;
+}
+
+function render() {
+  C = compute(D);
+  const pend = D.payments.filter(p => p.status === '待確認').sort((a, b) => a.date < b.date ? 1 : -1);
+  const all = [...D.payments].sort((a, b) => a.date < b.date ? 1 : -1);
+  const mem = [...D.members].sort((a, b) => (a.joined || '') < (b.joined || '') ? -1 : 1);
+  const prices = [...D.prices].sort((a, b) => a.from < b.from ? -1 : 1);
+  $('#app').innerHTML = `
+  <div class="acts" style="justify-content:space-between;margin-bottom:16px"><a class="back" style="margin:0" href="./">‹ 睇前台</a><button class="btn sm" type="button" id="logout">登出</button></div>
+
+  <h2 style="margin-top:0">待確認（${pend.length}）</h2>
+  <div class="box">${pend.length ? pend.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b> <span class="num">${money(+p.amount)}</span><br><span class="s">${esc(p.date)}・${esc(p.method || '')}・朋友自己報</span></span><span class="acts"><button class="btn sm b" data-act="confirm" data-id="${esc(p.id)}">確認</button><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></span></div>`).join('') : '<div class="row"><span class="t s">冇待確認嘅付款</span></div>'}</div>
+
+  <h2>每人欠款</h2>
+  <div class="box">${C.people.map(p => `<div class="row"><span class="t"><b>${esc(p.name)}</b><br><span class="s">應付 ${money(p.due)}・已付 ${money(p.paid)}</span></span><span class="num ${p.bal >= EPS ? 'red' : ''}">${money(Math.max(0, p.bal))}</span></div>`).join('')}</div>
+
+  <h2>記錄付款</h2>
+  <div class="box pad"><form class="f" data-form="addPayment">
+    <label>邊個<select name="who">${opts()}</select></label>
+    <label>日期<input name="date" type="date" required value="${today}"></label>
+    <label>金額<input name="amount" type="number" step="0.01" min="0.01" required></label>
+    <label>方式<select name="method"><option>PayMe</option><option>Alipay</option><option>FPS 轉數快</option><option>現金</option><option>其他</option></select></label>
+    <label>備註<input name="note" maxlength="80"></label>
+    <button class="btn y" type="submit">記錄</button>
+  </form></div>
+
+  <h2>成員</h2>
+  <div class="box">${mem.map(m => `<form class="row f" data-form="saveMember" style="align-items:end">
+      <input type="hidden" name="id" value="${esc(m.id)}">
+      <label>名稱${m.payer ? '（付款人）' : ''}<input name="name" required maxlength="30" value="${esc(m.name)}"></label>
+      <label>加入<input name="joined" type="month" required value="${esc(m.joined || '')}"></label>
+      <label>退出（留空＝仲喺度）<input name="left" type="month" value="${esc(m.left || '')}"></label>
+      <span class="acts"><button class="btn sm y" type="submit">儲存</button>${m.payer ? '' : `<button class="btn sm c" type="button" data-act="deleteMember" data-id="${esc(m.id)}" data-two>刪除</button>`}</span>
+    </form>`).join('')}
+    <form class="row f" data-form="saveMember" style="align-items:end;background:var(--soft)">
+      <label>新成員名稱<input name="name" required maxlength="30"></label>
+      <label>加入<input name="joined" type="month" required value="${curM}"></label>
+      <button class="btn sm y" type="submit">新增成員</button>
+    </form></div>
+
+  <h2>月費</h2>
+  <div class="box">${prices.map(p => `<div class="row"><span class="t">由 ${esc(fmtM(p.from))}</span><span class="num">${money(+p.amount)}</span>${prices.length > 1 ? `<button class="btn sm c" data-act="deletePrice" data-from="${esc(p.from)}" data-two>刪除</button>` : ''}</div>`).join('')}
+    <form class="row f" data-form="addPrice" style="align-items:end;background:var(--soft)">
+      <label>由月份開始<input name="from" type="month" required></label>
+      <label>每月月費<input name="amount" type="number" step="0.01" min="1" required></label>
+      <button class="btn sm y" type="submit">新增／更新月費</button>
+    </form></div>
+
+  <h2>由幾時開始計</h2>
+  <div class="box pad"><form class="f" data-form="setStart">
+    <label>開始計數月份（之前嘅數當已找清）<input name="start" type="month" required value="${esc(D.start)}"></label>
+    <button class="btn y" type="submit">儲存</button>
+  </form><p class="note" style="margin-bottom:0">平時唔使郁：朋友付咗錢，佢個欠款自然會變 $0，下個月再自動加。</p></div>
+
+  <h2>全部付款紀錄</h2>
+  <div class="box">${all.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b>${p.status === '待確認' ? ' <span class="chip wait">待確認</span>' : ''}<br><span class="s">${esc(p.date)}・${esc(p.method || '')}${p.note ? '・' + esc(p.note) : ''}</span></span><span class="num">${money(+p.amount)}</span><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></div>`).join('') || '<div class="row"><span class="t s">冇紀錄</span></div>'}</div>`;
+}
+
+async function send(body, okMsg) {
+  try { D = await post({ ...body, key: KEY }); render(); toast(okMsg); }
+  catch (err) { toast('做唔到：' + err.message); if (/密碼/.test(err.message)) loginView(err.message); }
+}
+
+let armed = null;
+document.addEventListener('click', e => {
+  if (e.target.id === 'logout') { KEY = ''; try { localStorage.removeItem('ytpKey'); } catch {} loginView(); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.hasAttribute('data-two') && armed !== b) { if (armed) armed.textContent = '刪除'; armed = b; b.textContent = '確定？'; return; }
+  armed = null; b.disabled = true;
+  const msg = { confirm: '已確認', deletePayment: '已刪除付款', deleteMember: '已刪除成員', deletePrice: '已刪除月費' }[b.dataset.act];
+  send({ action: b.dataset.act, id: b.dataset.id, from: b.dataset.from }, msg);
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'login') {
+    KEY = f.key.value.trim();
+    try { D = await post({ action: 'check', key: KEY }); try { localStorage.setItem('ytpKey', KEY); } catch {} render(); }
+    catch (err) { loginView(err.message); }
+    return;
+  }
+  const action = f.dataset.form; if (!action) return;
+  const data = Object.fromEntries(new FormData(f));
+  const btn = f.querySelector('button[type=submit]'); if (btn) btn.disabled = true;
+  const msg = { addPayment: '已記錄付款', saveMember: '已儲存成員', addPrice: '已儲存月費', setStart: '已儲存' }[action];
+  await send({ action, ...data }, msg);
+});
+
+if (!API) $('#app').innerHTML = '<div class="status">未接駁 Google Sheet：請喺 config.js 填 API 網址。</div>';
+else if (!KEY) loginView();
+else post({ action: 'check', key: KEY }).then(d => { D = d; render(); }).catch(err => loginView(err.message));
+}
+</script>
+</body>
+</html>

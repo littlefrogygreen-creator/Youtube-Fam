@@ -1,0 +1,82 @@
+/* VOICE: playful comic-strip money book between friends, still crystal clear on amounts
+   IDEA: a bold sticker-style bookkeeping app: chunky outlines, sunburst header, receipt boxes
+   PICTURE: sunburst band with a thick-outlined bubble title and a donut of paid vs owed
+   COLOUR and TYPE: sunny yellow, sky blue, coral, black ink outlines; Noto Sans TC 900 titles, Huninn UI, Manrope figures
+   LAYOUT: phone-width column; home = total + one card per friend (calc + payments); #name = that friend's bill with pay buttons */
+:root{color-scheme:light;--bg:light-dark(#fff8e6,#17181a);--card:light-dark(#ffffff,#232528);--ink:light-dark(#1d1d1d,#f2f2f2);--mute:light-dark(#6b6b6b,#a9abae);--y:#ffc93c;--y2:#ffb21e;--b:#47b2e0;--c:#f47272;--soft:light-dark(#fff1c9,#33302a);--line:light-dark(#1d1d1d,#e9e9e9);--hair:light-dark(#ececec,#34363a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Huninn,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:Manrope,Huninn,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sun{background:repeating-conic-gradient(from 0deg at 50% 120%,var(--y) 0 6deg,var(--y2) 6deg 12deg);border-bottom:4px solid #1d1d1d;padding:26px 16px 34px}
+.sun.blue{background:repeating-conic-gradient(from 0deg at 50% 120%,#5cc0ea 0 6deg,var(--b) 6deg 12deg)}
+.sun.coral{background:repeating-conic-gradient(from 0deg at 50% 120%,#f78a8a 0 6deg,var(--c) 6deg 12deg)}
+.bubble{max-width:520px;margin:0 auto;background:#fff;color:#1d1d1d;border:4px solid #1d1d1d;border-radius:28px;padding:16px 22px;box-shadow:8px 8px 0 #1d1d1d;position:relative;text-align:center}
+.bubble::after{content:"";position:absolute;left:22%;bottom:-22px;width:28px;height:28px;background:#fff;border-right:4px solid #1d1d1d;border-bottom:4px solid #1d1d1d;transform:skewX(-25deg) rotate(45deg)}
+.bubble h1{font:900 clamp(26px,6vw,40px)/1.12 "Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
+.bubble p{margin:6px 0 0;font-size:15px;color:#444}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}
+.box{background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.pad{padding:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:3px solid var(--line);background:var(--soft)}
+.who{display:flex;align-items:center;gap:10px;font:900 19px "Noto Sans TC",sans-serif}
+.ico{width:38px;height:38px;flex:none;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font:900 16px "Noto Sans TC",sans-serif;color:#1d1d1d}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1.5px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1}
+.s{font-size:13px;color:var(--mute)}
+.red{color:var(--c)}
+.sec{font-size:13px;font-weight:700;color:var(--mute);padding:10px 16px 4px}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.lab{font-size:14px;color:var(--mute)}
+.big{font-size:clamp(32px,8vw,44px);line-height:1.05}
+.donut{width:124px;height:124px}
+.stats{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}
+.stats div{font-size:14px;font-weight:700}
+.stats .num{display:block;font-size:20px}
+.u{border-bottom:4px solid var(--b);padding-bottom:2px}.u.c{border-color:var(--c)}
+.chip{font-size:12px;padding:1px 9px;border-radius:99px;border:2px solid var(--line);white-space:nowrap;font-weight:700;color:#1d1d1d}
+.chip.ok{background:var(--b)}.chip.no{background:var(--c)}.chip.half{background:var(--y)}
+.owe{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--hair)}
+.owe .num{font-size:28px}
+.btn{font:700 16px Huninn,"Noto Sans TC",sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:3px solid #1d1d1d;background:#fff;color:#1d1d1d;cursor:pointer;box-shadow:3px 3px 0 #1d1d1d;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1d1d1d}
+.btn.y{background:var(--y)}.btn.b{background:var(--b)}.btn.c{background:var(--c)}
+.btn.wide{width:100%}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.foot{padding:12px 16px 16px}
+.back{display:inline-flex;align-items:center;font-weight:700;color:#1d1d1d;text-decoration:none;background:#fff;border:3px solid #1d1d1d;border-radius:99px;padding:6px 16px;margin-bottom:18px;box-shadow:3px 3px 0 #1d1d1d;min-height:44px}
+.amt{text-align:center;padding:20px 16px}
+.amt .big{font-size:clamp(44px,13vw,64px);color:var(--c)}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.qr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.qr figure{margin:0;border:3px solid var(--line);border-radius:16px;padding:10px;background:#fff;text-align:center}
+.qr img{width:100%;height:auto;display:block;border-radius:8px}
+.qr figcaption{font:900 15px "Noto Sans TC",sans-serif;color:#1d1d1d;margin-top:6px}
+h2{font:900 20px "Noto Sans TC",sans-serif;margin:26px 0 12px}
+.steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
+.note{font-size:13px;color:var(--mute)}
+.status{text-align:center;padding:24px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1d;color:#fff;border:3px solid #fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.ok-card{text-align:center;padding:26px 18px;background:repeating-conic-gradient(from 0deg at 50% 120%,#5cc0ea 0 6deg,var(--b) 6deg 12deg);border:3px solid var(--line);border-radius:18px;margin-bottom:18px;color:#1d1d1d}
+.ok-card .bubble{box-shadow:6px 6px 0 #1d1d1d}
+.ok-card .bubble h1{font-size:clamp(26px,7vw,36px)}
+.ok-card .bubble::after{display:none}
+.chip.wait{background:#e6e6e6}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,select{font:16px Huninn,"Noto Sans TC",sans-serif;min-height:46px;padding:0 10px;border-radius:10px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.btn.sm{min-height:36px;font-size:13px;padding:0 10px;box-shadow:2px 2px 0 #1d1d1d}
+.btn[disabled]{opacity:.55;cursor:wait}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:8px}
+.tile{display:grid;justify-items:center;gap:6px;padding:16px 10px 14px;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 #1d1d1d;color:inherit;text-decoration:none;text-align:center}
+.tile:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1d1d1d}
+.tile .ico{width:52px;height:52px;font-size:22px}
+.tile .nm{font:900 18px "Noto Sans TC",sans-serif}
+.tile .num{font-size:22px}
+@media(max-width:380px){.tiles{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
