@@ -3,7 +3,7 @@
 window.YTP = {
   API: 'https://script.google.com/macros/s/AKfycbx1ksYIqkrv9XrwK771TRBtYave3CRDSZyfDFbnUMyEy-Zf_aOrvMy3aPj2cWXBpmFo/exec',
   PAY: {
-    payme:  { link: 'https://qr.payme.hsbc.com.hk/1/TBsRwvbr8upgShEtBHXH5X', qr: 'payme.jpg' },
-    alipay: { link: 'https://render.alipay.com/p/yuyan/180020010001270667/landing/income.html?qrcode=https://qr.alipay.hk/281004010492sf4k7Rcrs304Ww1jBIDv4q3H', qr: 'alipay.jpg' }
+    payme:  { link: 'https://qr.payme.hsbc.com.hk/1/TBsRwvbr8upgShEtBHXH5X', qr: 'payme.webp' },
+    alipay: { link: 'https://render.alipay.com/p/yuyan/180020010001270667/landing/income.html?qrcode=https://qr.alipay.hk/281004010492sf4k7Rcrs304Ww1jBIDv4q3H', qr: 'alipay.webp' }
   }
 };

@@ -86,3 +86,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .qr img{aspect-ratio:3/4;object-fit:contain;background:#fff}
 .qr figcaption{margin-top:auto}
 .why p{margin:0 0 10px;line-height:1.7}.why p:last-child{margin:0}
+.tiles{scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}
+.sbar{position:relative;height:12px;margin:2px 4px 6px;border:2.5px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}
+.sbar span{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--y);border-right:2.5px solid var(--line);border-left:2.5px solid var(--line);transition:left .08s linear}
+@media(prefers-reduced-motion:reduce){.sbar span{transition:none}}

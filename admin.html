@@ -6,15 +6,18 @@
 <meta name="robots" content="noindex">
 <title>夾數簿後台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
+<script src="config.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="sun blue" id="hero"><div class="bubble"><h1 id="heroT">夾數簿後台</h1><p id="heroS">只有 Edmond 用</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=7"></script>
-<script src="core.js?v=7"></script>
+<script src="core.js?v=8"></script>
 <script>
 {
 const { $, esc, curM, today, money, EPS, API, toast, load, post, compute, fmtM } = Core;

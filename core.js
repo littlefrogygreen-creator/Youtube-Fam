@@ -17,12 +17,16 @@ window.Core = (() => {
   let toastT;
   const toast = t => { const el = $('#toast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); };
 
+  const CK = 'ytpCache1';
+  const cached = () => { try { return JSON.parse(localStorage.getItem(CK)); } catch { return null; } };
+  const save = d => { try { localStorage.setItem(CK, JSON.stringify(d)); } catch {} return d; };
   async function load() {
     if (API) {
-      const r = await fetch(API, { cache: 'no-store' });
-      const j = await r.json();
+      let j = null;
+      if (window.__ytp) { j = await window.__ytp; window.__ytp = null; }
+      if (!j) j = await (await fetch(API, { cache: 'no-store' })).json();
       if (!j.ok) throw new Error(j.error || '讀取失敗');
-      return j.data;
+      return save(j.data);
     }
     const d = await (await fetch('data.json', { cache: 'no-store' })).json();
     d.payments = d.payments.map((p, i) => ({ id: p.id || 'j' + i, status: '已確認', ...p }));
@@ -33,7 +37,7 @@ window.Core = (() => {
     const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); // text/plain：唔使 CORS preflight
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || '儲存失敗');
-    return j.data;
+    return save(j.data);
   }
 
   function compute(D) {
@@ -75,5 +79,5 @@ window.Core = (() => {
   const payRow = (x, extra = '') => `<div class="row"><span class="t">${esc(x.date)}<span class="s">・${esc(x.method || '')}${x.note ? '・' + esc(x.note) : ''}</span>${x.status === '待確認' ? ' <span class="chip wait">待確認</span>' : ''}</span><span class="num">${money(+x.amount)}</span>${extra}</div>`;
   const hero = (t, s, cls) => { $('#heroT').textContent = t; $('#heroS').textContent = s; $('#hero').className = 'sun ' + (cls || ''); };
 
-  return { FULL, $, esc, curM, today, addM, fmtM, shortM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero };
+  return { cached, FULL, $, esc, curM, today, addM, fmtM, shortM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero };
 })();

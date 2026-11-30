@@ -7,18 +7,22 @@
 <meta property="og:title" content="YouTube Premium 夾數簿">
 <meta property="og:description" content="撳你個名睇帳單，一撳就可以用 PayMe／Alipay 畀錢">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
+<script src="config.js?v=8"></script>
+<script>window.__ytp=(window.YTP&&YTP.API)?fetch(YTP.API,{cache:"no-store"}).then(r=>r.json()).catch(()=>null):null;</script>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=7"></script>
-<script src="core.js?v=7"></script>
+<script src="core.js?v=8"></script>
 <script>
 {
-const { FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
+const { cached, FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
 const PAY = (window.YTP && window.YTP.PAY) || {};
 let D = null, C = null, justPaid = null;
 
@@ -36,6 +40,18 @@ function render() {
   p ? renderBill(p) : renderHome();
 }
 
+function bindBar() {
+  const t = $('.tiles'), bar = $('#sbar'); if (!t || !bar) return;
+  const th = bar.firstElementChild;
+  const upd = () => {
+    const over = t.scrollWidth - t.clientWidth;
+    bar.hidden = over < 4;
+    th.style.width = (t.clientWidth / t.scrollWidth * 100) + '%';
+    th.style.left = (over > 0 ? t.scrollLeft / t.scrollWidth * 100 : 0) + '%';
+  };
+  t.addEventListener('scroll', upd, { passive: true });
+  new ResizeObserver(upd).observe(t); upd();
+}
 function renderHome() {
   hero('YouTube Premium 夾數簿', `Edmond 每月自動付款・計至 ${fmtM(curM)}`, '');
   const paid = C.people.reduce((s, x) => s + Math.min(x.paid, x.due), 0), owe = C.people.reduce((s, x) => s + Math.max(0, x.bal), 0);
@@ -50,7 +66,9 @@ function renderHome() {
     <span class="num ${p.bal >= EPS ? 'red' : ''}">${money(Math.max(0, p.bal))}</span>
     <span class="chip ${p.bal >= EPS ? 'no' : 'ok'}">${p.bal >= EPS ? `欠 ${p.unpaid} 個月` : '已找清'}</span>
   </a>`).join('')}</div>
+  <div class="sbar" id="sbar" aria-hidden="true"><span></span></div>
   <h2>Edmond 嘅收款碼</h2>${qrHTML()}`;
+  bindBar();
 }
 
 function renderBill(p) {
@@ -99,8 +117,14 @@ function renderBill(p) {
 }
 
 addEventListener('hashchange', () => { justPaid = null; render(); scrollTo(0, 0); });
-load().then(d => { D = d; C = compute(D); C.next = null; render(); })
-  .catch(err => { $('#app').innerHTML = '<div class="status">載入唔到資料，請重新整理。</div>'; console.error(err); });
+const show = d => { D = d; C = compute(D); C.next = null; };
+const busy = () => document.activeElement && document.activeElement.closest && document.activeElement.closest('#rep');
+const c0 = API && cached();
+if (c0) { show(c0); render(); }
+load().then(d => {
+  if (c0 && JSON.stringify(d) === JSON.stringify(c0)) return;
+  show(d); if (!busy() && !justPaid) render();
+}).catch(err => { if (!c0) $('#app').innerHTML = '<div class="status">載入唔到資料，請重新整理。</div>'; console.error(err); });
 }
 </script>
 </body>

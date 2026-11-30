@@ -96,8 +96,20 @@ function readAll_() {
 function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+// 快取：讀一次 Sheet 之後 10 分鐘內直接用快取；有寫入或者你手動改 Sheet 都會即刻清
+function cachedAll_() {
+  const c = CacheService.getScriptCache();
+  const s = c.get('all');
+  if (s) return JSON.parse(s);
+  const d = readAll_();
+  try { c.put('all', JSON.stringify(d), 600); } catch (e) {}
+  return d;
+}
+function clearCache_() { try { CacheService.getScriptCache().remove('all'); } catch (e) {} }
+function onEdit() { clearCache_(); } // 你喺 Sheet 手動改嘢都會清快取
+
 function doGet() {
-  return out_({ ok: true, data: readAll_() });
+  return out_({ ok: true, data: cachedAll_() });
 }
 
 /* ---------- 寫 ---------- */
@@ -126,7 +138,7 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    const members = readAll_().members;
+    const members = cachedAll_().members;
     const isMember = function (id) { return members.some(function (m) { return m.id === id && !m.payer; }); };
 
     // 朋友自己報「已付款」——唔使密碼，記做待確認
@@ -134,7 +146,8 @@ function doPost(e) {
       if (!isMember(b.who)) throw new Error('搵唔到呢個成員');
       const row = [newId_('p'), b.who, today_(), amount_(b.amount), clean_(b.method, 20), clean_(b.note), '待確認'];
       sheet_('payments').appendRow(row);
-      return out_({ ok: true, data: readAll_() });
+      clearCache_();
+      return out_({ ok: true, data: cachedAll_() });
     }
 
     // 以下全部要後台密碼
@@ -192,7 +205,8 @@ function doPost(e) {
       }
       default: throw new Error('未知動作');
     }
-    return out_({ ok: true, data: readAll_() });
+    if (b.action !== 'check') clearCache_();
+    return out_({ ok: true, data: cachedAll_() });
   } catch (err) {
     return out_({ ok: false, error: String(err && err.message || err) });
   } finally {
