@@ -14,7 +14,7 @@
    PICTURE: sunburst band with a thick-outlined bubble title and a donut of paid vs owed
    COLOUR and TYPE: sunny yellow, sky blue, coral, black ink outlines; Noto Sans TC 900 titles, Huninn UI, Manrope figures
    LAYOUT: phone-width column; home = total + one card per friend (calc + payments); #name = that friend's bill with pay buttons */
-:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#17181a);--card:light-dark(#ffffff,#232528);--ink:light-dark(#1d1d1d,#f2f2f2);--mute:light-dark(#6b6b6b,#a9abae);--y:#ffc93c;--y2:#ffb21e;--b:#47b2e0;--c:#f47272;--soft:light-dark(#fff1c9,#33302a);--line:light-dark(#1d1d1d,#e9e9e9);--hair:light-dark(#ececec,#34363a)}
+:root{color-scheme:light;--bg:light-dark(#fff8e6,#17181a);--card:light-dark(#ffffff,#232528);--ink:light-dark(#1d1d1d,#f2f2f2);--mute:light-dark(#6b6b6b,#a9abae);--y:#ffc93c;--y2:#ffb21e;--b:#47b2e0;--c:#f47272;--soft:light-dark(#fff1c9,#33302a);--line:light-dark(#1d1d1d,#e9e9e9);--hair:light-dark(#ececec,#34363a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Huninn,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .num{font-family:Manrope,Huninn,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -129,6 +129,7 @@ function render(){
   const p=C.people.find(x=>x.id===location.hash.slice(1));
   p?renderBill(p):renderHome();
 }
+const qrHTML=()=>{const pay=D.pay||{};return `<div class="qr">${pay.payme?`<figure><img src="${esc(pay.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" style="margin-top:8px" href="${esc(pay.payme.link)}" rel="noopener">開 PayMe</a></figure>`:''}${pay.alipay?`<figure><img src="${esc(pay.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" style="margin-top:8px" href="${esc(pay.alipay.link)}" rel="noopener">開 Alipay</a></figure>`:''}</div>`};
 function renderHome(){
   hero('YouTube Premium 夾數簿',`Edmond 每月自動付款・計至 ${fmtM(curM)}`,'');
   const paid=C.people.reduce((s,x)=>s+Math.min(x.paid,x.due),0),owe=C.people.reduce((s,x)=>s+Math.max(0,x.bal),0);
@@ -145,7 +146,7 @@ function renderHome(){
     <div class="sec">付款紀錄</div>${payHTML(p)}
     ${p.bal>=EPS?`<div class="foot"><a class="btn c wide" href="#${esc(p.id)}">去付款 ${money(p.bal)} ›</a></div>`:''}
   </div>`).join('')}
-  <p class="note">每月月費 ÷ 當月人數（包括 Edmond）。付款會由最早未付嘅月份開始抵銷。2025年11月或之前嘅數已經找清，唔計入。</p>`;
+  <h2>Edmond 嘅收款碼</h2>${qrHTML()}<p class="note" style="margin-top:14px">每月月費 ÷ 當月人數（包括 Edmond）。付款會由最早未付嘅月份開始抵銷。2025年11月或之前嘅數已經找清，唔計入。</p>`;
 }
 function renderBill(p){
   const owe=Math.max(0,p.bal);
@@ -161,7 +162,7 @@ function renderBill(p){
     <div class="pays">${pay.payme?`<a class="btn c" href="${esc(pay.payme.link)}" rel="noopener">② 開 PayMe</a>`:''}${pay.alipay?`<a class="btn b" href="${esc(pay.alipay.link)}" rel="noopener">② 開 Alipay</a>`:''}</div>`:''}
   </div>
   ${owe>=EPS?`<div class="box pad"><ol class="steps"><li>撳「複製金額」</li><li>撳 PayMe 或 Alipay，會自動開 app 去 Edmond 嘅收款頁</li><li>貼上金額，付款</li></ol><p class="note" style="margin-bottom:0">用另一部機？直接掃下面 QR code。</p></div>
-  <div class="qr">${pay.payme?`<figure><img src="${esc(pay.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption></figure>`:''}${pay.alipay?`<figure><img src="${esc(pay.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption></figure>`:''}</div>`:''}
+  ${qrHTML()}`:''}
   <h2>點計</h2><div class="box">${calcHTML(p)}</div>
   <h2>付款紀錄</h2><div class="box">${payHTML(p,true)}</div>
   <p class="note">每月月費 ÷ 當月人數（包括 Edmond）。付款會由最早未付嘅月份開始抵銷。</p>`;
