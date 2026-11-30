@@ -21,13 +21,13 @@ window.YTP = {
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="sun blue" id="hero"><div class="bubble"><h1 id="heroT">夾數簿後台</h1><p id="heroS">只有 Edmond 用</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="core.js?v=9"></script>
+<script src="core.js?v=10"></script>
 <script>
 {
 const { $, esc, curM, today, money, EPS, API, toast, load, post, compute, fmtM } = Core;
@@ -49,8 +49,8 @@ function render() {
   $('#app').innerHTML = `
   <div class="acts" style="justify-content:space-between;margin-bottom:16px"><a class="back" style="margin:0" href="./">‹ 睇前台</a><button class="btn sm" type="button" id="logout">登出</button></div>
 
-  <h2 style="margin-top:0">待確認（${pend.length}）</h2>
-  <div class="box">${pend.length ? pend.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b> <span class="num">${money(+p.amount)}</span><br><span class="s">${esc(p.date)}・${esc(p.method || '')}・朋友自己報</span></span><span class="acts"><button class="btn sm b" data-act="confirm" data-id="${esc(p.id)}">確認</button><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></span></div>`).join('') : '<div class="row"><span class="t s">冇待確認嘅付款</span></div>'}</div>
+  <h2 style="margin-top:0">朋友撳咗付款（${pend.length}）</h2><p class="note" style="margin-top:-6px">已經當咗已付；對過 PayMe／Alipay 冇問題可以唔理，冇收到錢就刪走。</p>
+  <div class="box">${pend.length ? pend.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b> <span class="num">${money(+p.amount)}</span><br><span class="s">${esc(p.date)}・${esc(p.method || '')}・撳咗 ${esc(p.method || '')}</span></span><span class="acts"><button class="btn sm b" data-act="confirm" data-id="${esc(p.id)}">確認</button><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></span></div>`).join('') : '<div class="row"><span class="t s">暫時冇</span></div>'}</div>
 
   <h2>每人欠款</h2>
   <div class="box">${C.people.map(p => `<div class="row"><span class="t"><b>${esc(p.name)}</b><br><span class="s">應付 ${money(p.due)}・已付 ${money(p.paid)}</span></span><span class="num ${p.bal >= EPS ? 'red' : ''}">${money(Math.max(0, p.bal))}</span></div>`).join('')}</div>
@@ -94,7 +94,7 @@ function render() {
   </form><p class="note" style="margin-bottom:0">平時唔使郁：朋友付咗錢，佢個欠款自然會變 $0，下個月再自動加。</p></div>
 
   <h2>全部付款紀錄</h2>
-  <div class="box">${all.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b>${p.status === '待確認' ? ' <span class="chip wait">待確認</span>' : ''}<br><span class="s">${esc(p.date)}・${esc(p.method || '')}${p.note ? '・' + esc(p.note) : ''}</span></span><span class="num">${money(+p.amount)}</span><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></div>`).join('') || '<div class="row"><span class="t s">冇紀錄</span></div>'}</div>`;
+  <div class="box">${all.map(p => `<div class="row"><span class="t"><b>${esc(nameOf(p.who))}</b>${p.status === '待確認' ? ' <span class="chip wait">朋友撳咗</span>' : ''}<br><span class="s">${esc(p.date)}・${esc(p.method || '')}${p.note ? '・' + esc(p.note) : ''}</span></span><span class="num">${money(+p.amount)}</span><button class="btn sm c" data-act="deletePayment" data-id="${esc(p.id)}" data-two>刪除</button></div>`).join('') || '<div class="row"><span class="t s">冇紀錄</span></div>'}</div>`;
 }
 
 async function send(body, okMsg) {

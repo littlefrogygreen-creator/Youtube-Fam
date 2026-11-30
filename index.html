@@ -23,16 +23,16 @@ window.__ytp=YTP.API?fetch(YTP.API,{cache:"no-store"}).then(r=>r.json()).catch((
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
 <main class="wrap" id="app"><div class="box pad sk" aria-label="載入緊"><div class="stats"><i class="skl" style="width:90px"></i><i class="skl" style="width:110px"></i></div><div class="sum"><i class="skl skc"></i><div><i class="skl" style="width:60%"></i><i class="skl big2"></i></div></div></div><div class="tiles"><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div></div></main>
 <div class="toast" id="toast"></div>
-<script src="core.js?v=9"></script>
+<script src="core.js?v=10"></script>
 <script>
 {
-const { cached, FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
+const { save, today, cached, FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
 const PAY = (window.YTP && window.YTP.PAY) || {};
 let D = null, C = null, justPaid = null;
 
@@ -41,7 +41,7 @@ const payHTML = (p, all) => {
   if (all || p.pays.length <= 3) return p.pays.map(x => payRow(x)).join('');
   return p.pays.slice(0, 3).map(x => payRow(x)).join('') + `<details><summary class="row s" style="cursor:pointer">再睇 ${p.pays.length - 3} 筆較早嘅付款</summary>${p.pays.slice(3).map(x => payRow(x)).join('')}</details>`;
 };
-const qrHTML = () => `<div class="qr">${PAY.payme ? `<figure><img src="${esc(PAY.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" href="${esc(PAY.payme.link)}" rel="noopener">開 PayMe</a></figure>` : ''}${PAY.alipay ? `<figure><img src="${esc(PAY.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" href="${esc(PAY.alipay.link)}" rel="noopener">開 Alipay</a></figure>` : ''}</div>`;
+const qrHTML = (tag) => `<div class="qr">${PAY.payme ? `<figure><img src="${esc(PAY.payme.qr)}" alt="Edmond PayMe 收款碼" loading="lazy"><figcaption>PayMe</figcaption><a class="btn c wide" href="${esc(PAY.payme.link)}" rel="noopener"${tag ? ' data-pay="PayMe"' : ''}>開 PayMe</a></figure>` : ''}${PAY.alipay ? `<figure><img src="${esc(PAY.alipay.qr)}" alt="Edmond AlipayHK 收款碼" loading="lazy"><figcaption>AlipayHK</figcaption><a class="btn b wide" href="${esc(PAY.alipay.link)}" rel="noopener"${tag ? ' data-pay="Alipay"' : ''}>開 Alipay</a></figure>` : ''}</div>`;
 const thanks = title => `<div class="ok-card"><div class="bubble"><h1>${esc(title)}</h1><p>感謝你救濟貧困兒童</p></div></div>`;
 
 function render() {
@@ -92,19 +92,14 @@ function renderBill(p) {
     <div class="big num">${money(owe)}</div>
     <div class="note">應付 ${money(p.due)}・已付 ${money(p.paid)}・欠 ${p.unpaid} 個月</div>
     <button class="btn y wide" type="button" id="copy" style="margin-top:14px">① 複製金額 ${fix2(owe)}</button>
-    <div class="pays">${PAY.payme ? `<a class="btn c" href="${esc(PAY.payme.link)}" rel="noopener">② 開 PayMe</a>` : ''}${PAY.alipay ? `<a class="btn b" href="${esc(PAY.alipay.link)}" rel="noopener">② 開 Alipay</a>` : ''}</div>
-    ${API ? `<button class="btn wide" type="button" id="paidBtn" style="margin-top:12px">③ 付完喇！撳呢度話 Edmond 知</button>
-    <form class="f" id="rep" hidden style="margin-top:14px;text-align:left">
-      <label>付咗幾多 (HKD)<input name="amount" type="number" step="0.01" min="0.01" max="10000" required value="${fix2(owe)}"></label>
-      <label>用咩付<select name="method"><option>PayMe</option><option>Alipay</option><option>FPS 轉數快</option><option>現金</option><option>其他</option></select></label>
-      <button class="btn y" type="submit">確認已付款</button>
-    </form>` : ''}
+    <div class="pays">${PAY.payme ? `<a class="btn c" href="${esc(PAY.payme.link)}" rel="noopener" data-pay="PayMe">② 開 PayMe</a>` : ''}${PAY.alipay ? `<a class="btn b" href="${esc(PAY.alipay.link)}" rel="noopener" data-pay="Alipay">② 開 Alipay</a>` : ''}</div>
+
   </div>`;
   if (justPaid === p.id) { $('#app').innerHTML = `<a class="back" href="#">‹ 返回全部</a>${top}`; return; }
   $('#app').innerHTML = `
   <a class="back" href="#">‹ 返回全部</a>
   ${top}
-  ${owe >= EPS && justPaid !== p.id ? `${qrHTML()}` : ''}
+  ${owe >= EPS && justPaid !== p.id ? `${qrHTML(true)}` : ''}
   <h2>點解係呢個數？</h2>
   <div class="box pad why">
     <p><b>YouTube 加咗價：</b>香港 YouTube Premium 家庭計劃喺 2025年4月由每月 $138 加到 $208（加幅約五成）。以前每人畀大約 $20 係按舊價計；而家 6 人分 $208，每人每月 <b class="num">${money(208 / FULL)}</b>。</p>
@@ -113,22 +108,22 @@ function renderBill(p) {
   <h2>點計</h2><div class="box">${calcHTML(p)}</div>
   <h2>付款紀錄</h2><div class="box">${payHTML(p, true)}</div>`;
   $('#copy')?.addEventListener('click', async () => { const t = fix2(owe); try { await navigator.clipboard.writeText(t); toast('已複製 ' + t); } catch { toast('複製唔到，請手動輸入 ' + t); } });
-  $('#paidBtn')?.addEventListener('click', e => { $('#rep').hidden = false; e.target.hidden = true; $('#rep').amount.focus(); });
-  $('#rep')?.addEventListener('submit', async e => {
-    e.preventDefault();
-    const f = e.target, btn = f.querySelector('button'), amt = +f.amount.value;
-    if (!(amt > 0)) return;
-    btn.disabled = true; btn.textContent = '傳送緊…';
-    try {
-      D = await post({ action: 'report', who: p.id, amount: amt, method: f.method.value });
-      C = compute(D); justPaid = p.id; render(); scrollTo(0, 0);
-    } catch (err) { toast('傳送唔到：' + err.message); btn.disabled = false; btn.textContent = '確認已付款'; }
-  });
 }
 
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-pay]'); if (!a || !C) return;
+  const p = C.people.find(x => x.id === location.hash.slice(1)); if (!p) return;
+  const owe = Math.round(Math.max(0, p.bal) * 100) / 100; if (owe < EPS) return;
+  const body = { action: 'report', who: p.id, amount: owe, method: a.dataset.pay };
+  // 撳 PayMe／Alipay 即當已付款：keepalive 令跳去 app 之後都會送到
+  if (API) fetch(API, { method: 'POST', body: JSON.stringify(body), keepalive: true }).then(r => r.json()).then(j => { if (j.ok) { save(j.data); D = j.data; C = compute(D); C.next = null; } }).catch(() => {});
+  D.payments.push({ id: 'local' + Date.now(), who: p.id, date: today, amount: owe, method: a.dataset.pay, note: '', status: '待確認' });
+  save(D); C = compute(D); C.next = null; justPaid = p.id;
+  setTimeout(() => { render(); scrollTo(0, 0); }, 400);
+});
 addEventListener('hashchange', () => { justPaid = null; render(); scrollTo(0, 0); });
 const show = d => { D = d; C = compute(D); C.next = null; };
-const busy = () => document.activeElement && document.activeElement.closest && document.activeElement.closest('#rep');
+const busy = () => false;
 const c0 = API && cached();
 if (c0) { show(c0); render(); }
 load().then(d => {
