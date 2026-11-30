@@ -2,6 +2,18 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+// 部署完 Apps Script 之後，將「網頁應用程式」網址（/exec 結尾）貼入 API。
+// 留空嘅話網頁會用 data.json（唯讀）。
+window.YTP = {
+  API: 'https://script.google.com/macros/s/AKfycbx1ksYIqkrv9XrwK771TRBtYave3CRDSZyfDFbnUMyEy-Zf_aOrvMy3aPj2cWXBpmFo/exec',
+  PAY: {
+    payme:  { link: 'https://qr.payme.hsbc.com.hk/1/TBsRwvbr8upgShEtBHXH5X', qr: 'payme.webp' },
+    alipay: { link: 'https://render.alipay.com/p/yuyan/180020010001270667/landing/income.html?qrcode=https://qr.alipay.hk/281004010492sf4k7Rcrs304Ww1jBIDv4q3H', qr: 'alipay.webp' }
+  }
+};
+window.__ytp=YTP.API?fetch(YTP.API,{cache:"no-store"}).then(r=>r.json()).catch(()=>null):null;
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YouTube Premium 夾數簿</title>
 <meta property="og:title" content="YouTube Premium 夾數簿">
@@ -11,15 +23,13 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" media="print" onload="this.media='all'">
-<script src="config.js?v=8"></script>
-<script>window.__ytp=(window.YTP&&YTP.API)?fetch(YTP.API,{cache:"no-store"}).then(r=>r.json()).catch(()=>null):null;</script>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="sun" id="hero"><div class="bubble"><h1 id="heroT">YouTube Premium 夾數簿</h1><p id="heroS">Edmond 每月自動付款・大家按人數平分</p></div></header>
-<main class="wrap" id="app"><div class="status">載入緊…</div></main>
+<main class="wrap" id="app"><div class="box pad sk" aria-label="載入緊"><div class="stats"><i class="skl" style="width:90px"></i><i class="skl" style="width:110px"></i></div><div class="sum"><i class="skl skc"></i><div><i class="skl" style="width:60%"></i><i class="skl big2"></i></div></div></div><div class="tiles"><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div><div class="tile sk"><i class="skl skc2"></i><i class="skl" style="width:60%"></i><i class="skl" style="width:80%"></i></div></div></main>
 <div class="toast" id="toast"></div>
-<script src="core.js?v=8"></script>
+<script src="core.js?v=9"></script>
 <script>
 {
 const { cached, FULL, shortM, $, esc, curM, money, fix2, EPS, API, toast, load, post, compute, donut, calcHTML, payRow, hero, fmtM } = Core;
