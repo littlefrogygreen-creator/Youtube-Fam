@@ -85,3 +85,4 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .qr figure{display:flex;flex-direction:column;gap:8px}
 .qr img{aspect-ratio:3/4;object-fit:contain;background:#fff}
 .qr figcaption{margin-top:auto}
+.why p{margin:0 0 10px;line-height:1.7}.why p:last-child{margin:0}

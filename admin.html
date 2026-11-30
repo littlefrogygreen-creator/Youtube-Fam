@@ -7,14 +7,14 @@
 <title>夾數簿後台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Manrope:wght@700;800&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="sun blue" id="hero"><div class="bubble"><h1 id="heroT">夾數簿後台</h1><p id="heroS">只有 Edmond 用</p></div></header>
 <main class="wrap" id="app"><div class="status">載入緊…</div></main>
 <div class="toast" id="toast"></div>
-<script src="config.js?v=3"></script>
-<script src="core.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="core.js?v=4"></script>
 <script>
 {
 const { $, esc, curM, today, money, EPS, API, toast, load, post, compute, fmtM } = Core;
@@ -55,7 +55,7 @@ function render() {
   <h2>成員</h2>
   <div class="box">${mem.map(m => `<form class="row f" data-form="saveMember" style="align-items:end">
       <input type="hidden" name="id" value="${esc(m.id)}">
-      <label>名稱${m.payer ? '（付款人）' : ''}<input name="name" required maxlength="30" value="${esc(m.name)}"></label>
+      <label>名稱${m.payer ? (m.id === 'edmond' ? '（付款人）' : '（由 Edmond 承擔）') : ''}<input name="name" required maxlength="30" value="${esc(m.name)}"></label>
       <label>加入<input name="joined" type="month" required value="${esc(m.joined || '')}"></label>
       <label>退出（留空＝仲喺度）<input name="left" type="month" value="${esc(m.left || '')}"></label>
       <span class="acts"><button class="btn sm y" type="submit">儲存</button>${m.payer ? '' : `<button class="btn sm c" type="button" data-act="deleteMember" data-id="${esc(m.id)}" data-two>刪除</button>`}</span>

@@ -2,33 +2,139 @@
   "_說明": "要記新付款，喺 payments 最底加一行，格式同上面一樣（日期 YYYY-MM-DD）。有人加入／退出就改 members 嘅 joined / left（YYYY-MM）。月費變就喺 prices 加一行。",
   "start": "2025-12",
   "prices": [
-    { "from": "2025-12", "amount": 208 }
+    {
+      "from": "2025-12",
+      "amount": 208
+    }
   ],
   "members": [
-    { "id": "edmond", "name": "Edmond", "joined": "2025-12", "payer": true },
-    { "id": "kkl",    "name": "kkl",    "joined": "2025-12" },
-    { "id": "man",    "name": "文少恩", "joined": "2025-12" },
-    { "id": "wjq",    "name": "WJQ",    "joined": "2025-12" },
-    { "id": "kathy",  "name": "Kathy",  "joined": "2026-03" },
-    { "id": "zihuen", "name": "紫圈",   "joined": "2026-05" }
+    {
+      "id": "edmond",
+      "name": "Edmond",
+      "joined": "2025-12",
+      "payer": true
+    },
+    {
+      "id": "kkl",
+      "name": "kkl",
+      "joined": "2025-12"
+    },
+    {
+      "id": "man",
+      "name": "文少恩",
+      "joined": "2025-12"
+    },
+    {
+      "id": "wjq",
+      "name": "WJQ",
+      "joined": "2025-12"
+    },
+    {
+      "id": "kathy",
+      "name": "Kathy",
+      "joined": "2026-03"
+    },
+    {
+      "id": "zihuen",
+      "name": "紫圈",
+      "joined": "2026-05"
+    },
+    {
+      "id": "grace",
+      "name": "Grace",
+      "joined": "2025-12",
+      "left": "2026-04",
+      "payer": true
+    }
   ],
   "payments": [
-    { "who": "wjq", "date": "2025-12-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-01-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-02-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-03-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-04-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-05-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-06-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-07-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-08-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-09-01", "amount": 20, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-10-01", "amount": 20, "method": "Alipay" },
-    { "who": "man", "date": "2026-10-23", "amount": 240, "method": "Alipay" },
-    { "who": "wjq", "date": "2026-11-01", "amount": 20, "method": "Alipay" }
+    {
+      "who": "wjq",
+      "date": "2025-12-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-01-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-02-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-03-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-04-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-05-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-06-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-07-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-08-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-09-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-10-01",
+      "amount": 20,
+      "method": "Alipay"
+    },
+    {
+      "who": "man",
+      "date": "2026-10-23",
+      "amount": 240,
+      "method": "Alipay"
+    },
+    {
+      "who": "wjq",
+      "date": "2026-11-01",
+      "amount": 20,
+      "method": "Alipay"
+    }
   ],
   "pay": {
-    "payme": { "link": "https://qr.payme.hsbc.com.hk/1/TBsRwvbr8upgShEtBHXH5X", "qr": "payme.jpg" },
-    "alipay": { "link": "https://render.alipay.com/p/yuyan/180020010001270667/landing/income.html?qrcode=https://qr.alipay.hk/281004010492sf4k7Rcrs304Ww1jBIDv4q3H", "qr": "alipay.jpg" }
+    "payme": {
+      "link": "https://qr.payme.hsbc.com.hk/1/TBsRwvbr8upgShEtBHXH5X",
+      "qr": "payme.jpg"
+    },
+    "alipay": {
+      "link": "https://render.alipay.com/p/yuyan/180020010001270667/landing/income.html?qrcode=https://qr.alipay.hk/281004010492sf4k7Rcrs304Ww1jBIDv4q3H",
+      "qr": "alipay.jpg"
+    }
   }
 }
